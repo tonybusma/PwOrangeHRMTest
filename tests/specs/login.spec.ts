@@ -14,9 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Realizar login com sucesso', async ({ page }) => {
 
-    await loginpage.campoUsuario.fill(`${usuario}`)
-    await loginpage.CampoSenha.fill(`${senha}`)
-    await loginpage.btnLogin.click()
+    loginpage.realizarLogin(`${usuario}`, `${senha}`)
 
     homePage = new HomePage(page)
     await expect(homePage.tituloDashboard).toBeVisible()
@@ -24,9 +22,7 @@ test('Realizar login com sucesso', async ({ page }) => {
 
 test('Login sem sucesso - Senha inválida', async ({ page }) => {
 
-    await loginpage.campoUsuario.fill(`${usuario}`)
-    await loginpage.CampoSenha.fill('teste')
-    await loginpage.btnLogin.click()
+    loginpage.realizarLogin(`${usuario}`, 'teste')
 
     await expect(loginpage.invalidCredentials).toBeVisible()
 })
@@ -41,9 +37,7 @@ test('Login sem sucesso - Senha vazia', async ({ page }) => {
 
 test('Realizar logout com sucesso', async ({ page }) => {
 
-    await loginpage.campoUsuario.fill(`${usuario}`)
-    await loginpage.CampoSenha.fill(`${senha}`)
-    await loginpage.btnLogin.click()
+    loginpage.realizarLogin(`${usuario}`, `${senha}`)
 
     homePage = new HomePage(page)
     await expect(homePage.tituloDashboard).toBeVisible()

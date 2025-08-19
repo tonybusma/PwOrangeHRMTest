@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Filtrar funcionário com sucesso', async ({ page }) => {
 
-    await adminPage.filtroUsuario.fill('bala')
+    await adminPage.filtroUsuario.fill('user')
     await page.waitForTimeout(3000)
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
@@ -30,7 +30,7 @@ test('Filtrar funcionário com sucesso', async ({ page }) => {
 
 test('Filtrar usuário ESS com sucesso', async ({ page }) => {
 
-    await adminPage.filtroUsuario.fill('jobin')
+    await adminPage.filtroUsuario.fill('ranga')
     await page.waitForTimeout(3000)
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
